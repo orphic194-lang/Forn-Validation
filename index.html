@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {text-align: center; background-color: bisque;}
+        form { max-width: 500px; margin: auto; }
+        input, button { display: block; margin: 10px 0; padding: 8px; width: 100%; }
+        label { margin-top: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    
+    <h2>Form English B2 Class</h2>
+    <form id="registrationForm" onsubmit="return formValidate()">
+        <label for="name">Full Name: </label>
+        <input type="text" id="name" placeholder="Enter your full name">
+
+        <label for="email">Email: </label>
+        <input type="text" id="email" placeholder="Enter your Email">     \
+        
+        <label for="age">Age: </label>
+        <input type="number" id="age" placeholder="Enter your Age">
+
+        <label for="phone">Phone Number:  </label>
+        <input type="text" id="phone" placeholder="10-digit phone number">
+
+                
+        <label for="password">Password: </label>
+        <input type="password" id="password" placeholder="Enter Password">
+
+        <label for="confirm">Confirm password: </label>
+        <input type="password" id="confirm" placeholder="Confirm Password">
+
+        <label for="comments">Any comments: </label>
+        <input type="text" id="comments" placeholder="Enter comments (50-100)">
+
+        <label>
+            Accept Terms and Conditions <input type="checkbox" id="terms">
+        </label>
+
+        <button type="submit">Submit</button>
+    </form>
+    
+    <script>
+       function formValidate(){
+
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let patternEmail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+        let age = document.getElementById("age").value;
+        let phone = document.getElementById("phone").value;
+        let password = document.getElementById("password").value;
+        let confirm = document.getElementById("confirm").value;
+        let comments = document.getElementById("comments").value;
+        let terms = document.getElementById("terms").checked;
+
+        if(name === ""){
+            alert("Name is required");
+            return false;
+       }
+
+       if(!patternEmail.test(email)){
+           alert("Invalid email");
+           return false;
+       }
+
+       if(age < 18 || age > 30){
+           alert("Age must be 18–30");
+           return false;
+      }
+
+       if(isNaN(phone)){
+           alert("Only digits are allowed");
+            return false;
+       }
+
+       if(password.length < 8){
+            alert("Password is too weak");
+            return false;
+       }
+
+       if(password !== confirm){
+           alert("Password does not match");
+           return false;
+       }
+
+       if(comments.length < 50 || comments.length > 100){
+            alert("Comments must be between 50–100 characters");
+            return false;
+       }
+
+       if(!terms){
+          alert("Please accept our terms and conditions!");
+          return false;
+      }
+
+       alert("Form submitted successfully!");
+       return true;
+    }
+</script>
+</body>
+</html>
